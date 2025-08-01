@@ -1,0 +1,22 @@
+#/usr/bin/bash
+
+#define folder and files
+folder_name="/home/Patil/Desktop/bash_script/my_folder"
+file1="$folder_name/file1.txt"
+file2="$folder_name/file2.txt"
+archive_name="/home/Patil/Desktop/bash_script/my_folder_archive.tar.gz"
+
+#step2: create a folder on bash_script
+mkdir -p "$folder_name"
+
+#step3: create file1.txt and add content to it
+echo "2nd content inside first file" >> "$file1"
+
+#step4: copy the content from file1 to file2
+cp "$file1" "$file2"
+
+#step5: creating the archive
+tar -czf "$archive_name" -C "/home/Patil/Desktop/bash_script/" "my_folder"
+
+echo "Everything is done"
+~                               

@@ -1,0 +1,13 @@
+#!/usr/bin/bash
+
+disk_usage() {
+
+    usage=$(df / | grep / | awk '{print $5}' | sed 's/%//')
+
+
+    if [ "$usage" -ge 18 ]; then
+        echo "Disk Usage is $usage%! Alert..." | mail -s "Alert of Disk Usage" prathamesh.224446105@vcet.edu.in
+    fi
+}
+
+disk_usage

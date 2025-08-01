@@ -1,0 +1,12 @@
+#/usr/bin/bash
+echo "Upadating Packages List..."
+sudo apt update
+
+echo "Upadating Packages..."
+
+sudoapt upgrade -y
+
+echo "cleaning up"
+
+sudo apt autoremove -y
+~                         

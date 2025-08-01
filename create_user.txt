@@ -1,0 +1,20 @@
+#!/usr/bin/bash
+
+user_file="/home/Patil/Desktop/bash_script/command/user_list.txt"
+admin_prefix="admin"
+while IFS= read -r username; do
+    # Skip empty lines and comments (lines starting with #)
+    if [[ -z "$username" || "$username" == \#* || "$username" == "$admin_prefix"* ]]; then
+        continue
+    fi
+
+    if id "$username" &>/dev/null; then
+         echo "User $username already exists. Skipping."
+    else
+        sudo useradd -m "$username"
+        echo "User $username created"
+        sudo passwd "$username"12345678
+        echo $?
+    fi
+    # Your logic here...
+done < "$user_file"

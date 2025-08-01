@@ -1,0 +1,15 @@
+tools=("git","bash")
+
+insatalltool(){
+        for tool in "${tools[@]}"; do
+                if command -v "$tool"  &>/dev/null; then
+                        echo "$tool is downloded"
+
+                else
+                      sudo apt install "$tool"
+
+                fi
+        done
+        } 
+
+insatalltool

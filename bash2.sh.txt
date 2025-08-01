@@ -1,0 +1,35 @@
+#!/usr/bin/bash
+
+filebackup(){
+    echo "Enter Path from where the file is extracted:"
+    read path
+    echo "Enter the path where you want to create backups:"
+    read path2
+
+    # Ensure path doesn't have a trailing slash
+    path="${path%/}"
+
+    # Check if the source path and destination path are valid
+    if [[ ! -d "$path" || ! -d "$path2" ]]; then
+        echo "Invalid path(s) provided. Exiting."
+        return
+    fi
+
+    for file in "$path"/*.txt
+    do
+        basefile=$(basename "$file")
+
+        tar -czf "$path2/$basefile_$(date +%Y-%m-%d_%H-%M-%S).tar.gz" -C "$path" "$basefile"
+        # Check if tar command was successful
+        if [[ $? -eq 0 ]]; then
+            echo "Backup of $basefile successful"
+        else
+            echo "Error creating backup for $basefile"
+        fi
+
+        sleep 1
+    done
+}
+
+filebackup
+

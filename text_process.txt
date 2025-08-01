@@ -1,0 +1,22 @@
+#!/usr/bin/bash
+
+text_processing() {
+    if [[ ! -f "$1" ]]; then
+        echo "File $1 does not exist"
+        return 1
+    fi
+
+    status=$(wc "$1" | awk '{print "Lines:", $1, "\nWords:", $2, "\nCharacters:", $3}')
+
+    echo -e "File Status:\n$status"
+
+    longest=""
+    while IFS= read -r line; do
+        for word in $line; do
+            if [ ${#word} -gt ${#longest} ]; then
+                longest=$word
+            fi
+        done
+    done < "$1"
+
+    echo "Longest word: $longest (${#longest} characters)"

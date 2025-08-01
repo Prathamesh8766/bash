@@ -1,0 +1,10 @@
+backupfoulder="/home/Patil/Desktop/subtree"
+
+backup_location="/home/Patil/Desktop/"
+
+current_date=$(date +%Y-%m-%d)
+
+tar -czf "$backup_location/backup-$current_date.tar.gz" "$backupfoulder"
+
+echo "direcoty is backuped"
+~                                       

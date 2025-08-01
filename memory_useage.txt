@@ -1,0 +1,22 @@
+#!/usr/bin/bash
+
+memory_usage() {
+    total=$(free -h | awk '/^Mem:/ {gsub("[^0-9.]", "", $2); print $2}')
+    used=$(free -h | awk '/^Mem:/ {gsub("[^0-9.]", "", $3); print $3}')
+
+    # Calculate percentage (floating point)
+    percentage=$(awk -v u="$used" -v t="$total" 'BEGIN {printf "%.1f", (u/t)*100}')
+
+    log_file="/home/Patil/Desktop/bash_script/system_health.log"
+
+    if (( $(echo "$percentage >= 80" | bc -l) )); then
+        echo "High memory usage: $percentage%" > "$log_file"
+    elif (( $(echo "$percentage <= 20" | bc -l) )); then
+        echo "Low memory usage: $percentage%" > "$log_file"
+    else
+        echo "Normal memory usage: $percentage%" > "$log_file"
+    fi
+
+    cat "$log_file"
+}
+

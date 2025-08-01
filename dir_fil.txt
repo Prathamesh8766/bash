@@ -1,0 +1,31 @@
+#!/usr/bin/bash
+
+echo "Making 3 directories and files inside them using bash scripting"
+
+echo "Give the path to the directory you want to create"
+read path
+
+# Loop to create directories
+for i in {1..3}
+do
+    # Check if the directory exists
+    if [ -d "$path/directory$i" ]; then
+        echo "Directory directory$i already exists."
+    else
+        mkdir "$path/directory$i"
+        echo "Directory directory$i is created."
+    fi
+
+    # Loop to create files inside each directory
+    for j in {1..2}
+    do
+        # Check if the file exists inside the directory
+        if [ -f "$path/directory$i/file$j" ]; then
+            echo "File file$j already exists inside directory$i."
+        else
+            touch "$path/directory$i/file$j"
+            echo "File file$j is created inside directory$i."
+        fi
+    done
+done
+

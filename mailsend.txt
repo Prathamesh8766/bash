@@ -1,0 +1,18 @@
+#!/usr/bin/bash
+
+process()
+{
+    process="nginx"  # Correct way to assign a value to a variable
+
+    # Check if the nginx process is not running
+    if ! pgrep $process > /dev/null; then
+        # Send an email alert if the process is down
+        echo "$process is down! Sending Alert..." | mail -s "$process down" ahmed.223996101@vcet.edu.in
+    fi
+
+    echo "done"
+}
+
+# Call the process function
+process
+~                  

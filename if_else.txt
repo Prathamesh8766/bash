@@ -1,0 +1,12 @@
+#!/usr/bin/bash
+
+echo "If Else Statement"
+read num
+
+if [ $num -gt 0 ]; then
+    echo "+"
+elif [ $num -lt 0 ]; then
+    echo "-"
+else
+    echo "0"
+
